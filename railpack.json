@@ -2,6 +2,6 @@
   "$schema": "https://schema.railpack.com",
   "provider": "deno",
   "deploy": {
-    "startCommand": "deno run --allow-net --allow-env --unstable-cron server.ts"
+    "startCommand": "deno run --allow-all --unstable-cron server.ts"
   }
 }
