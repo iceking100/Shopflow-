@@ -272,7 +272,7 @@ async function daily() {
 }
 Deno.cron("daily posts", "0 5-9 * * *", daily); // 07:00 Lusaka, retries hourly
 
-Deno.serve((req) => {
+Deno.serve({ port: Number(Deno.env.get("PORT") ?? 8000), hostname: "0.0.0.0" }, (req) => {
   const u = new URL(req.url), route = `${req.method} ${u.pathname}`;
   if (route === "POST /webhooks/subscription-payment") return paymentWebhook(req);
   if (route === "POST /subscribe") return subscribe(req);
