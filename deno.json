@@ -1,0 +1,6 @@
+{
+  "unstable": ["cron"],
+  "tasks": {
+    "start": "deno run --allow-net --allow-env server.ts"
+  }
+}
